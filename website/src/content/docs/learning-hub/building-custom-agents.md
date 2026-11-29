@@ -108,6 +108,8 @@ tools: ['codebase', 'terminal', 'github']
 | `fetch` | Make HTTP requests to external APIs |
 | `edit` | Modify files in the workspace |
 
+When an agent runs as a subagent in Copilot CLI, it respects the `tools` list in its agent file, even if the file has no prompt body, so list only the tools it needs.
+
 For MCP server tools, reference them by server name (e.g., `postgres`, `docker`). See [Understanding MCP Servers](../understanding-mcp-servers/) for details.
 
 ### Agent Instructions
