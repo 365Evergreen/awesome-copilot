@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-11-30
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -938,6 +938,10 @@ Run `/config` to open a dedicated sidebar configuration screen inside the CLI, g
 ### Sandbox Session Control
 
 `/sandbox` can keep sandboxing enabled for the current session only, without changing your global setting. Sandboxed commands can use `HTTPS_PROXY` and `HTTP_PROXY` for host-rule traffic when no sandbox proxy is configured, and sandboxed git on github.com can use a `GITHUB_TOKEN` supplied through `credentials.envVars`. When sandboxed commands inherit your host proxy settings, `NO_PROXY` and `ALL_PROXY` are honored too.
+
+### Sandbox Custom CA Certificates and the `env` Setting
+
+If your network uses a TLS-intercepting proxy, set `sandbox.userPolicy.network.extraCaCertificates` in your user or managed settings so sandboxed commands trust your custom CA certificates. The `env` setting defines environment variables for every process Copilot starts — shell commands, local LSP and MCP servers, hooks, and extensions — whether or not the sandbox is enabled.
 
 ### Assisted Permissions Guidance
 

@@ -3,7 +3,7 @@ title: 'Building Custom Agents'
 description: 'Learn how to create specialized GitHub Copilot agents with custom personas, tool integrations, and domain expertise.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-11-30
 estimatedReadingTime: '10 minutes'
 tags:
   - agents
@@ -98,7 +98,7 @@ tools: ['codebase', 'terminal', 'github']
 
 **Agent-scoped hooks**: An agent can declare hooks that run only while that agent is active, which is useful for per-agent guardrails such as validating commands or logging. See [Automating with Hooks](../automating-with-hooks/#agent-scoped-hooks).
 
-**tools** (recommended): An array of built-in tools and MCP servers the agent can access. Common tools include:
+**tools** (recommended): An array of built-in tools and MCP servers the agent can access. Agents opt in to tools explicitly, and subagents respect the tool list in their agent file even when the file has no prompt body. Common tools include:
 
 | Tool | Purpose |
 |------|---------|
