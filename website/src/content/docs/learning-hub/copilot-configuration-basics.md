@@ -943,6 +943,20 @@ Run `/config` to open a dedicated sidebar configuration screen inside the CLI, g
 
 Assisted Permissions are available without enabling experimental mode. In Assisted permission mode, the `assistedApprovalInstructions` setting lets you supply your own guidance to the permission judge, so confirmation decisions reflect your team's norms (for example, which commands are always safe to run).
 
+Assisted Permissions never auto-approve actions that match an explicit enterprise `permissions.ask` rule; those always require human approval. Eligible local Git commits that contain only changes made by Copilot's file tools in the current session can skip confirmation.
+
+### Concise Transcript
+
+The interactive CLI shows a concise transcript by default: each run of tool calls folds into a single row. Press **Ctrl+O** to step through collapsed, grouped, and detailed views, or set a default with the `timelineExpansion` setting in `/settings`. Tool calls interrupted with **Ctrl+C** appear as cancelled rather than failed.
+
+### Restricting Process Spawning
+
+Set `COPILOT_ALLOW_PROCESS_SPAWN=0` before starting Copilot CLI to prevent its runtime from launching child processes, including shell commands and Git. This is useful for locked-down, read-only automation.
+
+### Session Directory and Resume
+
+Enable the **Change session directory** tool in `/settings` to let the agent move the session's tools to another existing directory mid-session without reloading project configuration. In terminals that support the Program Resume Protocol (OSC 7577), saved local sessions resume automatically when the terminal restarts. Press **Up** at an empty prompt to recall prompts you submitted and canceled with **Ctrl+C** before they were sent.
+
 ### Memory and Session Import
 
 Session and memory import commands accept the semantic JSONL interchange format, making it possible to bring saved session history or memory entries into Copilot CLI from an external export rather than starting from scratch.
