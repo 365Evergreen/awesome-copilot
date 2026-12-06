@@ -124,6 +124,8 @@ This guided flow is the recommended way to add new MCP servers, especially for s
 
 **deferTools** *(optional)*: When set to `false`, the server's tools are always available even when tool search is enabled. By default, tool search can hide rarely-used MCP tools to reduce context noise; setting `deferTools: false` on a server prevents its tools from being deferred, keeping them permanently in the tool list.
 
+**workspaceIndependent** *(optional)*: Set to `true` on a local MCP server that doesn't depend on the current workspace so its tools become available faster and can be reused across workspaces.
+
 ### Allowing MCP Server Instructions
 
 By default, Copilot CLI limits which MCP server instructions are injected into the system prompt, to avoid noisy or unexpected instructions from servers you may not have fully reviewed. You can opt in to include instructions from **all** connected MCP servers with the `--allow-all-mcp-server-instructions` flag:
