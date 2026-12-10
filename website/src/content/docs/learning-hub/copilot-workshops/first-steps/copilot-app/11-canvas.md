@@ -47,4 +47,4 @@ You used a shared visual surface to start an agent session. Continue to [Lesson 
 
 [canvas-gallery]: https://awesome-copilot.github.com/extensions/
 [kanban-extension]: https://awesome-copilot.github.com/extension/accessibility-kanban/
-[next-lesson]: /learning-hub/copilot-workshops/first-steps/copilot-app/12-review/
+[next-lesson]: /learning-hub/copilot-workshops/first-steps/copilot-app/12-deploy-pages/
