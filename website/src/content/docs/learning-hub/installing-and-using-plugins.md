@@ -333,6 +333,8 @@ copilot plugin install /path/to/openspec-plugin
 
 The CLI reads the manifest, discovers the bundled agents, skills, and MCP server configuration, and integrates them the same way it handles native Copilot plugins.
 
+Copilot CLI also supports **Agent Plugins 1.1**, which adds portable hooks and skills, MCP profiles, and extensions to the package format, so a single plugin can carry these components across tools that implement the standard.
+
 ### `mcp.json` Configuration
 
 The Agent Plugins standard also standardizes how MCP server configuration is bundled in plugins. A plugin can now include an `mcp.json` file at its root to declare MCP servers it requires — using the same format as `.mcp.json` or `.github/mcp.json` in your repository. When you install such a plugin, its MCP server configuration is automatically merged into your active server list.
