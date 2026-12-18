@@ -53,6 +53,7 @@ Copilot CLI merges MCP configuration from several locations:
 
 - `~/.copilot/mcp-config.json` — user-level servers available in every session on your machine. This is where `/mcp add` and `copilot mcp add` write.
 - A `.mcp.json` file committed to the repo root — workspace servers shared with everyone who clones it. Workspace servers load only when the working directory is trusted.
+- A `.copilot/mcp-config.json` file in the workspace — project-scoped servers, also loaded only in trusted workspaces.
 - A `.mcp.json` file inside a plugin — configuration that travels with the plugin, which is how you'll distribute the AssetTrack catalog's server entry later in this module.
 
 Each entry is one of two kinds: a **local** server that Copilot launches as a subprocess and talks to over `stdin`/`stdout`, or a **remote** server that Copilot connects to at an HTTP URL. The catalog you build in this module is a remote HTTP server — a shape that later lets the whole organization point at one shared endpoint instead of each developer running their own copy.
