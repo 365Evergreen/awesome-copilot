@@ -939,9 +939,17 @@ Run `/config` to open a dedicated sidebar configuration screen inside the CLI, g
 
 `/sandbox` can keep sandboxing enabled for the current session only, without changing your global setting. Sandboxed commands can use `HTTPS_PROXY` and `HTTP_PROXY` for host-rule traffic when no sandbox proxy is configured, and sandboxed git on github.com can use a `GITHUB_TOKEN` supplied through `credentials.envVars`. When sandboxed commands inherit your host proxy settings, `NO_PROXY` and `ALL_PROXY` are honored too.
 
+### Computer Use and Sandboxing
+
+When MCP sandboxing is enabled, built-in Computer Use is disabled by default. Set `sandbox.computerUseBypass` (also available through managed settings and the `/sandbox` dialog) to opt in to running Computer Use unsandboxed.
+
+### Saving Folder Access
+
+Use `/add-dir <dir> --save` (or an eligible permission prompt) to remember folder access for future sessions in the same repository. Review saved folders with `/list-dirs` and revoke access with `/remove-dir`.
+
 ### Assisted Permissions Guidance
 
-Assisted Permissions are available without enabling experimental mode. In Assisted permission mode, the `assistedApprovalInstructions` setting lets you supply your own guidance to the permission judge, so confirmation decisions reflect your team's norms (for example, which commands are always safe to run).
+Assisted Permissions are available without enabling experimental mode. When a blocked action requires it, Autopilot with Assisted Permissions directs you to interactive confirmation, and deleting a remote Git branch or tag prompts unless the deletion is verifiably recoverable. In Assisted permission mode, the `assistedApprovalInstructions` setting lets you supply your own guidance to the permission judge, so confirmation decisions reflect your team's norms (for example, which commands are always safe to run).
 
 ### Memory and Session Import
 
