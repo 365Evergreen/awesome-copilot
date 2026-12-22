@@ -3,7 +3,7 @@ title: 'Agents and Subagents'
 description: 'Learn how delegated subagents differ from primary agents, when to use them, and how to launch them in VS Code and Copilot CLI.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-12
+lastUpdated: 2026-12-22
 estimatedReadingTime: '9 minutes'
 tags:
   - agents
@@ -188,7 +188,7 @@ VS Code documentation describes both subagents and the `handoffs` frontmatter pr
 
 That means you should think about delegation features in product-specific terms:
 
-- **VS Code**: supports subagent concepts, allowlists, and handoff-oriented agent composition
+- **VS Code**: supports subagent concepts, allowlists, and handoff-oriented agent composition. Agent Host sessions support handoffs as an experimental feature (`chat.agentHost.handoffs.enabled`), where the agent offers choices through the `request_agent_handoff` tool. See [VS Code handoffs](https://code.visualstudio.com/docs/agent-customization/custom-agents#_handoffs)
 - **Copilot CLI**: exposes practical orchestration through commands like `/fleet`
 - **GitHub.com coding agent / cloud agent**: supports custom agents, but some VS Code-specific frontmatter is intentionally ignored
 

@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-22
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -191,6 +191,8 @@ my-monorepo/
 ```
 
 When you work inside `packages/api/`, Copilot loads configuration from `packages/api/.github/`, then `packages/.github/` (if it exists), then the root `.github/`. This layered discovery ensures the right context is active no matter where in the repository you're working.
+
+Copilot CLI also loads project skills from `.copilot/skills/` in trusted folders (v1.0.129 or later). Prefer `.github/skills/` for skills you share across Copilot surfaces.
 
 ### Personal Skills Directory
 
@@ -566,6 +568,15 @@ The `/fork` command copies the current session into a **new independent session*
 ```
 
 After forking, the new session is immediately active. Both sessions share the same history up to the fork point but accumulate changes independently from that moment forward. Use `/fork` to experiment with a risky refactor without abandoning your current working session. Forked sessions display their **origin session** name in the sessions dialog, making it easy to trace which session a fork came from.
+
+To give a session file access outside its working directory, use `/add-dir`. Add `--save` to remember the folder for future sessions in the same repository (v1.0.129 or later):
+
+```
+/add-dir ../shared-lib           # this session only
+/add-dir ../shared-lib --save    # remember for this repository
+/list-dirs                       # view allowed and saved folders
+/remove-dir ../shared-lib        # revoke access
+```
 
 The `/cd` command changes the working directory for the current session. The working directory **persists when you resume a session** — if you restart the CLI and resume, you return to the same directory automatically. Changing directory also triggers discovery of custom agents in the new location, so switching to a different project loads its agents without a restart:
 
