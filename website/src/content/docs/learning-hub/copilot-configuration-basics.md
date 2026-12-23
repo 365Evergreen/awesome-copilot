@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-23
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -253,7 +253,7 @@ Guide users through creating, reviewing, and deploying infrastructure code.
 
 ### Reusable Skills
 
-Skills are self-contained folders that package reusable capabilities. Store them in `.github/skills/`.
+Skills are self-contained folders that package reusable capabilities. Store them in `.github/skills/`. Copilot CLI also loads project skills from `.copilot/skills/` in trusted workspaces (v1.0.129+).
 
 **Example skill** (`generate-tests/SKILL.md`):
 ```markdown
@@ -785,6 +785,16 @@ gh copilot --effort high "Refactor the authentication module"
 
 Accepted values are `low`, `medium`, and `high`. You can also set a default via the `effortLevel` config setting.
 
+### Saving Folder Access
+
+To let Copilot work with a directory outside your project in future sessions for the same repository, add it with `--save` (v1.0.129+). Eligible permission prompts also offer to save access.
+
+```
+/add-dir ../shared-lib --save   # remember this folder for this repository
+/list-dirs                      # view saved folders
+/remove-dir ../shared-lib       # revoke access
+```
+
 ### CLI Startup Flags
 
 The `-C <directory>` flag changes the working directory before starting, similar to `git -C`. This is useful for scripts or aliases that need to start Copilot CLI in a specific project directory without a separate `cd`:
@@ -832,6 +842,8 @@ These flags apply only to the current invocation — your persisted sandbox pref
 **`allowDevToolAccess` sandbox setting**: When the sandbox is enabled, this setting grants sandboxed builds access to toolchain caches, registries, config files, and installs (npm cache, pip cache, Go module cache, etc.) so builds work without extra setup. Set it to `false` in `/settings` to opt out if you want a stricter sandbox that blocks all toolchain access. See [Compatibility and Migration Notes](#compatibility-and-migration-notes) if you have an older `allowDevToolCaches` value configured.
 
 **Sandbox auth settings**: The `/sandbox` configuration dialog groups git, `gh`, and (on macOS) keychain settings under an **Auth** tab, backed by the `sandbox.auth.git` and `sandbox.auth.gh` settings keys. See [Compatibility and Migration Notes](#compatibility-and-migration-notes) if you have the older `sandbox.gitAuth`/`sandbox.ghAuth` keys configured.
+
+**Computer Use and sandboxing**: The built-in Computer Use tools are disabled by default when MCP sandboxing is enabled. To run Computer Use unsandboxed alongside it, opt in with the `sandbox.computerUseBypass` setting or through the `/sandbox` dialog. Organizations can also control this with managed settings.
 
 **`worktreeBaseRef` setting**: Controls whether `/worktree`, `/worktree new`, and the `--worktree` startup flag create the new worktree from `HEAD` or from the remote default branch. All three default to `HEAD`. Set this in `/settings` if you want worktrees to branch from the remote default instead.
 
@@ -930,6 +942,8 @@ Run `/config` to open a dedicated sidebar configuration screen inside the CLI, g
 ```
 /config
 ```
+
+If you do edit `settings.json` by hand, the CLI warns about invalid settings and reports malformed JSON. Non-interactive runs exit with an error on malformed JSON, so a broken file fails your script instead of being silently ignored.
 
 ### Sandbox Network Allow/Deny Rules
 
