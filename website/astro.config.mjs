@@ -65,6 +65,25 @@ const workshopRedirects = Object.fromEntries(
     ]);
   }),
 );
+const firstStepsApp = (locale) =>
+  `/${locale ? `${locale}/` : ""}learning-hub/copilot-workshops/first-steps/copilot-app/`;
+const firstStepsRedirects = Object.fromEntries([
+  // The review lesson moved from 12 to 13.
+  ...["", "es-es", "ja-jp", "ko-kr"].map((locale) => [
+    `${firstStepsApp(locale)}12-review/`,
+    `${firstStepsApp(locale)}13-review/`,
+  ]),
+  // Locales still awaiting the renumbering.
+  ...["pt-br", "zh-cn"].map((locale) => [
+    `${firstStepsApp(locale)}13-review/`,
+    `${firstStepsApp(locale)}12-review/`,
+  ]),
+  // No upstream translation mirrored for the deployment lesson: serve English.
+  ...["es-es", "ja-jp", "pt-br", "zh-cn"].map((locale) => [
+    `${firstStepsApp(locale)}12-deploy-pages/`,
+    `${firstStepsApp("")}12-deploy-pages/`,
+  ]),
+]);
 
 // https://astro.build/config
 export default defineConfig({
@@ -109,6 +128,7 @@ export default defineConfig({
   integrations: [react(), sitemap(), pagefindResources()],
   redirects: {
     ...workshopRedirects,
+    ...firstStepsRedirects,
     "/samples/": "/learning-hub/cookbook/",
     "/hooks/": "https://github.com/github/awesome-copilot/tree/main/hooks",
     "/workflows/": "https://github.com/github/awesome-copilot/tree/main/workflows",
