@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-25
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -206,6 +206,8 @@ In addition to repository-level skills, GitHub Copilot CLI supports **personal s
 ```
 
 The `~/.agents/skills/` path aligns with the VS Code GitHub Copilot for Azure extension's default skill discovery path, while `~/.copilot/skills/` matches the Copilot CLI configuration directory. Both are supported for personal skills.
+
+In trusted workspaces, Copilot CLI also loads project skills from `.copilot/skills/` and MCP servers from `.copilot/mcp-config.json`.
 
 ### Pinning Model and Effort via `.github/copilot/settings.json`
 
@@ -777,6 +779,14 @@ The `/permissions` command opens an interactive picker for switching between app
 
 Use `/permissions` as a quick mode switcher when you want to change how the agent handles tool approvals without remembering individual command names.
 
+To give Copilot access to a folder outside your workspace, use `/add-dir`. Add `--save` (or choose the save option on eligible permission prompts) to keep that access for future sessions in the same repository:
+
+```
+/add-dir ../shared-lib --save   # grant and remember access
+/list-dirs                      # view saved folders
+/remove-dir ../shared-lib       # revoke access
+```
+
 The `--effort` flag (shorthand for `--reasoning-effort`) controls how much computational reasoning the model applies to a request:
 
 ```bash
@@ -828,6 +838,8 @@ copilot --no-sandbox -p "Set up development environment with system tools"
 ```
 
 These flags apply only to the current invocation — your persisted sandbox preference remains unchanged.
+
+**Computer Use and MCP sandboxing**: Built-in Computer Use is disabled by default when MCP sandboxing is enabled. To run it unsandboxed anyway, opt in with the `sandbox.computerUseBypass` setting or through the `/sandbox` dialog.
 
 **`allowDevToolAccess` sandbox setting**: When the sandbox is enabled, this setting grants sandboxed builds access to toolchain caches, registries, config files, and installs (npm cache, pip cache, Go module cache, etc.) so builds work without extra setup. Set it to `false` in `/settings` to opt out if you want a stricter sandbox that blocks all toolchain access. See [Compatibility and Migration Notes](#compatibility-and-migration-notes) if you have an older `allowDevToolCaches` value configured.
 
@@ -955,6 +967,8 @@ Command-line parsing is handled by a Rust-based grammar that mirrors what the CL
 
 This section collects settings and behaviors that **changed or were renamed** in past releases. Check here if something you configured previously stopped working, or if you're auditing an older config file — everything above describes current behavior and does not require reading this section first.
 
+- **Malformed `settings.json` is no longer silently ignored.** The CLI shows an actionable error, and non-interactive runs exit with an error. Check settings files used in CI.
+- **Sandboxed processes can't access the host SSH agent** on Linux and macOS. Commands that relied on it inside the sandbox need another authentication method.
 - **`~/.claude/` agents and skills are not loaded.** Only `~/.claude/settings.json` is read for configuration; custom agents, skills, and commands placed in `~/.claude/` are ignored. Move them to `~/.copilot/agents/`, `~/.copilot/skills/`, `~/.agents/skills/`, or your repository's `.github/agents/` / `.github/skills/`.
 - **`/model` now scopes to the current session only.** Previously it changed both the session model and your global default together. Use `/config model` to change the default for future sessions.
 - **`allowDevToolCaches` was renamed to `allowDevToolAccess`.** If your settings file still sets `allowDevToolCaches`, it is silently ignored — update it to `allowDevToolAccess`.
