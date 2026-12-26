@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-26
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -206,6 +206,8 @@ In addition to repository-level skills, GitHub Copilot CLI supports **personal s
 ```
 
 The `~/.agents/skills/` path aligns with the VS Code GitHub Copilot for Azure extension's default skill discovery path, while `~/.copilot/skills/` matches the Copilot CLI configuration directory. Both are supported for personal skills.
+
+For project skills, Copilot CLI also loads `.copilot/skills/` in trusted workspaces, alongside `.github/skills/`.
 
 ### Pinning Model and Effort via `.github/copilot/settings.json`
 
@@ -934,6 +936,10 @@ Run `/config` to open a dedicated sidebar configuration screen inside the CLI, g
 ### Sandbox Network Allow/Deny Rules
 
 `/sandbox` supports per-host network allow/deny rules that layer on top of your configured upstream proxy, instead of replacing it. This lets you permit or block specific hosts for sandboxed commands without reconfiguring your whole proxy setup — useful when a sandboxed build or test needs to reach one extra domain (like a package registry mirror) while keeping the rest of your network policy intact.
+
+### Sandbox and Computer Use
+
+When MCP sandboxing is enabled, the built-in Computer Use capability is disabled by default. To opt in to running it **unsandboxed**, enable `sandbox.computerUseBypass` in your settings or the `/sandbox` dialog. Organizations can also control this through managed settings.
 
 ### Sandbox Session Control
 
